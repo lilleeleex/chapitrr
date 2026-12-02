@@ -72,7 +72,7 @@ Tous les champs sont envoyés à plat (pas de JSON imbriqué) : chacun arrive s�
 | `email` | email | Formspree s'en sert comme adresse de réponse |
 | `formule` | `diner`, `verre`, `les-deux` | Champ obligatoire : les tables se composent par formule |
 | `intention` | `amour`, `amitie`, `ouvert` (les deux), `soiree` (juste une belle soirée) | |
-| `genre` | `femme`, `homme`, `autre`, `non-precise` | |
+| `genre` | `femme`, `homme`, `autre` | Les candidatures plus anciennes peuvent valoir `non-precise` (option retirée) |
 | `quiz_statut` | `complet`, `partiel`, `non fait` | Toujours envoyé : donne le taux de complétion du quiz |
 | `quiz_role` | `lance`, `questionne`, `ecoute`, `fait-rire` | Envoyé seulement si la question a été répondue |
 | `quiz_ambiance` | `debat`, `confidences`, `fous-rires`, `decouverte` | Idem |
@@ -179,7 +179,7 @@ Le lien n'est pas un mot de passe : quelqu'un qui le reçoit peut répondre à l
 | `genres` | jusqu'à 3 parmi `contemporain`, `histoires-vraies`, `policier`, `science-fiction`, `fantasy`, `romance`, `aventure`, `humour`, `historique`, `classiques`, `entrepreneuriat`, `developpement-personnel`, séparés par des virgules ; ou `surprise` seul |
 | `conversation` | jusqu'à 3 parmi `decortiquer-livre`, `anecdotes`, `parcours`, `points-de-vue`, `passions`, `projets` ; ou `un-peu-de-tout` seul |
 | `ambiance` | `detendue`, `chaleureuse`, `curieuse`, `melange`, `surprise` |
-| `age` | `18-24`, `25-34`, `35-44`, `45-54`, `55-64`, `65-plus`, `non-precise` |
+| `age` | `18-24`, `25-34`, `35-44`, `45-54`, `55-64`, `65-plus` (les réponses plus anciennes peuvent valoir `non-precise`, option retirée) |
 | `generation` | `ma-generation`, `tous-ages`, `peu-importe` |
 | `secteur` | `sante-social`, `education`, `commerce`, `restauration`, `administration`, `finance`, `technique`, `travaux-manuels`, `culture`, `arts`, `politique`, `agriculture`, `autre`, `sans-activite` (ne travaille pas en ce moment), `non-precise` |
 | `enfants` | `oui`, `non`, `non-precise` |
@@ -193,7 +193,7 @@ Le lien n'est pas un mot de passe : quelqu'un qui le reçoit peut répondre à l
 
 Objet de l'email de notification : « Questionnaire : <prénom> (<id>) ».
 
-Toutes les questions sont obligatoires sauf la 12 (sujets à éviter). « Je ne préfère pas répondre » (tranche d'âge, question 4) et « plutôt de ma génération » (question 5) s'excluent dès la sélection : choisir l'une grise l'autre, avec une note qui explique pourquoi. Les questions 1, 2, 10 et 11, limitées à 3 réponses, grisent les autres réponses une fois la limite atteinte. « Peu importe, j'aime les surprises », « Un peu de tout, selon le feeling », « Mes disponibilités sont assez flexibles » et « Je ne préfère pas répondre » (temps libres et qualités) sont exclusives : les cocher décoche les autres réponses de la question, et inversement.
+Toutes les questions sont obligatoires sauf la 12 (sujets à éviter). La tranche d'âge (question 4) n'a pas de réponse « Je ne préfère pas répondre » : elle est montrée aux convives dans le profil. Les questions 1, 2, 10 et 11, limitées à 3 réponses, grisent les autres réponses une fois la limite atteinte. « Peu importe, j'aime les surprises », « Un peu de tout, selon le feeling », « Mes disponibilités sont assez flexibles » et « Je ne préfère pas répondre » (temps libres et qualités) sont exclusives : les cocher décoche les autres réponses de la question, et inversement.
 
 Si quelqu'un répond deux fois, Formspree garde les deux envois : retiens le plus récent pour un même `participant`.
 

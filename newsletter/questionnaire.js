@@ -63,20 +63,6 @@ form.querySelectorAll(".qn-q").forEach(group => {
   });
 });
 
-// Rencontrer des personnes « de ma génération » suppose de connaître sa tranche d'âge :
-// « Je ne préfère pas répondre » (question 4) et « plutôt de ma génération » (question 5) s'excluent dès la sélection
-const ageUnknown = form.querySelector('input[name="age"][value="non-precise"]');
-const myGeneration = form.querySelector('input[name="generation"][value="ma-generation"]');
-function syncAgeAndGeneration() {
-  if (ageUnknown.checked && myGeneration.checked) myGeneration.checked = false; // état restauré par le navigateur
-  myGeneration.disabled = ageUnknown.checked;
-  ageUnknown.disabled = myGeneration.checked;
-  document.getElementById("qnGenerationNote").hidden = !ageUnknown.checked;
-  document.getElementById("qnAgeNote").hidden = !myGeneration.checked;
-}
-form.addEventListener("change", syncAgeAndGeneration);
-syncAgeAndGeneration();
-
 function setError(block, message) {
   const error = block.querySelector(".qn-error");
   if (!error) return; // question facultative (sujets à éviter)
