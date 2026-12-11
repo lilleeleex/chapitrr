@@ -2,13 +2,12 @@
 // Lien personnel : ?id=<identifiant de l'inscrit>&prenom=<prénom>&ville=<ville> (prénom et ville facultatifs).
 // La ville (villes.js) remplace Auxerre dans les textes marqués data-ville-* ; sans elle, la page parle d'Auxerre,
 // comme les liens envoyés avant la question de la ville.
-// Sans id, la page demande l'email d'inscription pour relier les réponses.
+// Sans id, la page n'affiche qu'un message : seul le lien personnel relie les réponses à une inscription.
 // Envoi à la fonction Edge de réception, avec des champs à plat.
 
 const form = document.getElementById("qnForm");
 const thanks = document.getElementById("qnThanks");
-const identify = document.getElementById("qnIdentify");
-const emailInput = document.getElementById("qnEmail");
+const sansLien = document.getElementById("qnSansLien");
 const formError = document.getElementById("qnFormError");
 const submitWrap = form.querySelector(".qn-submit");
 const submitBtn = form.querySelector('[type="submit"]');
@@ -49,9 +48,11 @@ function updateProgress() {
 
 if (participant) {
   document.getElementById("qnParticipant").value = participant;
-  identify.hidden = true;
 } else {
-  emailInput.required = true;
+  // Sans lien personnel, les réponses ne seraient reliées à aucune inscription : la base les refuse.
+  form.hidden = true;
+  progress.hidden = true;
+  sansLien.hidden = false;
 }
 if (prenom) {
   document.getElementById("qnHello").textContent = `Merci d’avoir rejoint l’aventure, ${prenom} !`;
@@ -89,20 +90,8 @@ function setError(block, message) {
 form.addEventListener("change", () => {
   form.querySelectorAll(".qn-q.is-invalid").forEach(block => setError(block, errorFor(block)));
 });
-emailInput.addEventListener("input", () => {
-  setError(identify, "");
-  if (steps[index] !== identify) return;
-  const ready = !errorFor(identify);
-  nextBtn.disabled = !ready;
-  submitBtn.disabled = !ready;
-});
 
 function errorFor(block) {
-  if (block === identify) {
-    if (participant) return "";
-    if (!emailInput.value.trim()) return "Indique ton email d’inscription.";
-    return emailInput.checkValidity() ? "" : "Cet email ne semble pas valide.";
-  }
   const count = block.querySelectorAll("input:checked").length;
   if (block.hasAttribute("data-required") && !count) return "Choisis une réponse.";
   if (count < Number(block.dataset.min || 0)) return "Choisis au moins une réponse.";
@@ -111,7 +100,7 @@ function errorFor(block) {
 
 // Une question à la fois. Retour libre. Continuer seulement si la question affichée a déjà une réponse.
 // La question facultative (sujets à éviter) n'en exige pas : on peut la passer.
-const steps = [...form.querySelectorAll(".qn-identify, .qn-q")].filter(step => !step.hidden);
+const steps = [...form.querySelectorAll(".qn-q")].filter(step => !step.hidden);
 let index = 0;
 document.querySelector(".qn").classList.add("is-wizard");
 
@@ -196,7 +185,7 @@ renderStep(false);
 // Renvoie la première question sans réponse, dans l'ordre de la page
 function validate() {
   let firstInvalid = null;
-  form.querySelectorAll(".qn-identify, .qn-q").forEach(block => {
+  form.querySelectorAll(".qn-q").forEach(block => {
     const message = errorFor(block);
     setError(block, message);
     if (message && !firstInvalid) firstInvalid = block;
@@ -207,10 +196,9 @@ function validate() {
 function buildAnswers() {
   const raw = new FormData(form);
   const data = new FormData();
-  const id = participant || emailInput.value.trim();
   data.append("type", "questionnaire");
-  data.append("participant", id);
-  data.append("identification", participant ? "lien" : "email");
+  data.append("participant", participant);
+  data.append("identification", "lien");
   if (prenom) data.append("prenom", prenom);
   // Les choix multiples sont regroupés dans une seule colonne, séparés par des virgules
   ["genres", "conversation", "temps_libres", "qualites"].forEach(name => data.append(name, raw.getAll(name).join(", ")));
@@ -219,7 +207,7 @@ function buildAnswers() {
   data.append("disponibilites", raw.getAll("disponibilites").join(", "));
   data.append("participation", raw.get("participation"));
   data.append("_gotcha", raw.get("_gotcha") || "");
-  data.append("_subject", `Questionnaire : ${prenom ? `${prenom} (${id})` : id}`);
+  data.append("_subject", `Questionnaire : ${prenom ? `${prenom} (${participant})` : participant}`);
   return data;
 }
 

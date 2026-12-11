@@ -42,14 +42,6 @@
       <input type="hidden" name="type" value="questionnaire">
       <input type="hidden" name="participant" id="qnParticipant">
 
-      <div class="qn-identify field" id="qnIdentify">
-        <label for="qnEmail">Ton email d’inscription</label>
-        <p class="field-help">Ce lien n’est pas personnalisé&nbsp;: indique l’email utilisé lors de ton inscription
-          pour que je puisse relier tes réponses.</p>
-        <input id="qnEmail" name="email" type="email" autocomplete="email" placeholder="toi@email.com">
-        <p class="qn-error" role="alert" hidden></p>
-      </div>
-
       <fieldset class="qn-q" data-min="1" data-max="3" aria-describedby="q1-hint">
         <legend><span class="qn-num" aria-hidden="true">1</span> Quels genres d’histoires aimerais-tu découvrir&nbsp;?</legend>
         <p class="qn-hint" id="q1-hint">Choisis jusqu’à 3&nbsp;réponses.</p>
@@ -287,6 +279,13 @@
             confidentialité</a></p>
       </div>
     </form>
+
+    <div class="success qn-thanks" id="qnSansLien" hidden>
+      <p class="hand">Il manque ton lien personnel</p>
+      <h2>Ce questionnaire s’ouvre avec ton lien personnel.</h2>
+      <p>Tu l’as reçu par e-mail après ton inscription. Tu ne le retrouves pas&nbsp;? Écris-moi à
+        <a href="mailto:contact@chapitrr.fr">contact@chapitrr.fr</a>.</p>
+    </div>
 
     <div class="success qn-thanks" id="qnThanks" hidden tabindex="-1">
       <p class="hand">Merci pour tes réponses&nbsp;!</p>

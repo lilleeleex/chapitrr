@@ -250,6 +250,10 @@ const errorText = (error, what) => error instanceof TypeError
   ? `Oups, ${what} n’est pas partie. Vérifiez votre connexion et réessayez.`
   : `Oups, ${what} n’est pas partie. Réessayez dans un instant.`;
 
+// Refus de la réception : une adresse e-mail, une seule candidature. Rien n'est enregistré.
+const EMAIL_DEJA_INSCRIT = "email déjà inscrit";
+const DEJA_INSCRIT_TEXTE = "Cette adresse e-mail est déjà inscrite. Une question ? Écrivez à contact@chapitrr.fr.";
+
 function showPanel(panel) {
   document.querySelectorAll(".js-prenom").forEach(el => { el.textContent = candidate.prenom; });
   form.hidden = true;
@@ -275,7 +279,9 @@ form.addEventListener("submit", async event => {
     await sendToReception(data);
   } catch (error) {
     console.error("Inscription non envoyée :", error);
-    formError.textContent = errorText(error, "votre inscription");
+    formError.textContent = error.message === EMAIL_DEJA_INSCRIT
+      ? DEJA_INSCRIT_TEXTE
+      : errorText(error, "votre inscription");
     formError.hidden = false;
     setSending(false);
     return;

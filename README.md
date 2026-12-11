@@ -70,6 +70,7 @@ Le parcours après le formulaire se fait en trois temps :
 Chaque candidat qui répond au prix génère donc **deux envois**, reliés par le même `candidature_id` (et le même email). La candidature est enregistrée même si la personne ne répond pas au prix. Il n'y a plus de quota mensuel : les deux envois vont dans la base.
 
 - **Avec JavaScript** : `app.js` envoie en arrière-plan (`fetch`, en-tête `Accept: application/json`). En cas d'échec, un message d'erreur s'affiche et on peut réessayer.
+- **Une adresse, une candidature** : une inscription avec l'e-mail d'une autre candidature (casse et espaces ignorés) est refusée par la base (erreur « email déjà inscrit ») : rien n'est enregistré et aucun e-mail ne part. La landing affiche « Cette adresse e-mail est déjà inscrite. Une question ? Écrivez à contact@chapitrr.fr. » ; sans JavaScript, la page de la fonction le dit aussi.
 - **Sans JavaScript** : le formulaire part en HTML classique, avec les mêmes noms de champs (sans la question sur le prix), et la fonction renvoie une page de remerciement simple.
 - **Anti-spam** : le champ caché `_gotcha`. Les robots le remplissent ; la fonction refuse alors l'envoi silencieusement, sans rien écrire.
 
@@ -166,7 +167,9 @@ Page envoyée par email aux inscrits pour préparer leur table : goûts de lectu
 
 ### 1. Réception directe
 
-Les réponses partent vers la même fonction Edge que les inscriptions, avec `type = questionnaire` : `https://vjczlgyyrzjgarfrjknd.supabase.co/functions/v1/recevoir-formulaire` (attribut `action` du formulaire de `newsletter/questionnaire-inscriptions.html`). La fonction écrit dans `private.questionnaire_responses` et rattache la réponse par `candidature_id` (lien personnel) ou par email quand il ne correspond qu'à une seule candidature.
+Les réponses partent vers la même fonction Edge que les inscriptions, avec `type = questionnaire` : `https://vjczlgyyrzjgarfrjknd.supabase.co/functions/v1/recevoir-formulaire` (attribut `action` du formulaire de `newsletter/questionnaire-inscriptions.html`). La fonction écrit dans `private.questionnaire_responses` et rattache la réponse à sa candidature par le seul `candidature_id` du lien personnel : une réponse dont l'identifiant n'est celui d'aucune candidature est refusée (« lien personnel inconnu »), rien n'est enregistré.
+
+Une réponse « Oui, je suis partant(e) ! » à la question 14 sélectionne la personne dans l'édition la plus récente de la ville de sa candidature, et la base lui envoie l'e-mail « Ton espace t'attend » (connexion à l'espace participant, profil prérempli avec ses réponses). Avec « J'aimerais avoir quelques précisions », ou pour une candidature sans ville, la sélection reste à l'admin (voir le README de l'admin, « Sélection automatique »).
 
 ### 2. Un lien par inscrit
 
@@ -176,10 +179,10 @@ Chaque inscrit reçoit un lien personnel :
 https://chapitrr.fr/newsletter/questionnaire-inscriptions.html?id=<identifiant>&prenom=<prénom>&ville=<ville>
 ```
 
-- `id` : utilise le **`candidature_id`** de l'inscrit (par exemple `mux42272-fa138`). Il est opaque, ce qui évite de mettre l'email dans l'URL : les URL se retrouvent dans l'historique du navigateur et les journaux des serveurs. La réponse est rattachée à la candidature par cet identifiant, ou par l'email quand il est unique.
+- `id` : utilise le **`candidature_id`** de l'inscrit (par exemple `mux42272-fa138`). Il est opaque, ce qui évite de mettre l'email dans l'URL : les URL se retrouvent dans l'historique du navigateur et les journaux des serveurs. La réponse est rattachée à la candidature par cet identifiant, et par lui seul.
 - `prenom` : facultatif, il personnalise l'accueil (« Merci d'avoir rejoint l'aventure, Camille ! ») et le message de fin. Encode-le s'il contient des accents ou des espaces (`Jos%C3%A9`, `Anne%20Marie`). La plupart des outils d'emailing le font tout seuls avec une variable de fusion.
 - `ville` : facultative, le nom de la ville de la candidature (`Auxerre`, `Paris`, voir `villes.js`). L'en-tête, l'intro et les questions 13 et 14 en parlent ; sans elle (liens d'avant la question), la page parle d'Auxerre.
-- **Sans `id`** (lien partagé ou tronqué), la page demande l'email d'inscription pour relier les réponses.
+- **Sans `id`** (lien partagé ou tronqué), la page n'affiche pas les questions mais un message : le questionnaire s'ouvre avec le lien personnel reçu par e-mail, et contact@chapitrr.fr si on ne le retrouve pas. Sans JavaScript, l'identifiant n'est pas transmis : la fonction refuse l'envoi et affiche sa page d'erreur.
 
 Le lien n'est pas un mot de passe : quelqu'un qui le reçoit peut répondre à la place de l'inscrit. Pour un questionnaire de préférences, c'est un risque acceptable.
 
@@ -188,8 +191,8 @@ Le lien n'est pas un mot de passe : quelqu'un qui le reçoit peut répondre à l
 | Champ | Valeurs |
 |---|---|
 | `type` | `questionnaire` |
-| `participant` | l'`id` du lien, ou l'email saisi si le lien n'en contient pas |
-| `identification` | `lien` ou `email` |
+| `participant` | l'`id` du lien |
+| `identification` | `lien` (les anciennes réponses identifiées par email valent `email`) |
 | `prenom` | le prénom du lien, s'il y en a un |
 | `genres` | jusqu'à 3 parmi `contemporain`, `histoires-vraies`, `policier`, `science-fiction`, `fantasy`, `romance`, `aventure`, `humour`, `historique`, `classiques`, `entrepreneuriat`, `developpement-personnel`, séparés par des virgules ; ou `surprise` seul |
 | `conversation` | jusqu'à 3 parmi `decortiquer-livre`, `anecdotes`, `parcours`, `points-de-vue`, `passions`, `projets` ; ou `un-peu-de-tout` seul |
@@ -204,7 +207,7 @@ Le lien n'est pas un mot de passe : quelqu'un qui le reçoit peut répondre à l
 | `qualites` | jusqu'à 3 parmi `attentif`, `authentique`, `charismatique`, `captivant`, `pose`, `drole`, `intelligent`, `style`, `chaleureux`, `optimiste`, séparés par des virgules (les réponses plus anciennes peuvent valoir `non-precise`, option retirée) |
 | `sujets_a_eviter` | texte libre (facultatif, 600 caractères max) |
 | `disponibilites` | une ou plusieurs parmi `semaine-soir`, `vendredi-soir`, `samedi-journee`, `samedi-soir`, `dimanche-journee` ; ou `flexible` seul |
-| `participation` | `oui`, `oui-precisions` (partant(e), mais souhaite quelques précisions) |
+| `participation` | `oui`, `precisions` (l'idée plaît, mais souhaite quelques précisions) |
 
 Objet de l'email de notification : « Questionnaire : <prénom> (<id>) ».
 

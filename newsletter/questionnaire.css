@@ -22,8 +22,7 @@
 
 .qn-form { position: relative; display: grid; gap: clamp(20px, 3vw, 28px); margin-top: clamp(36px, 5vw, 56px); }
 
-.is-wizard .qn-q.is-arriving,
-.is-wizard .qn-identify.is-arriving {
+.is-wizard .qn-q.is-arriving {
   animation: qn-arrive .32s cubic-bezier(.16, .84, .28, 1) both;
 }
 .is-wizard .is-arriving.is-from-back { animation-name: qn-arrive-back; }
@@ -35,8 +34,7 @@
   from { opacity: 0; transform: translateX(-40px) rotate(-.8deg); }
   to { opacity: 1; transform: none; }
 }
-.is-wizard .qn-q.qn-ghost,
-.is-wizard .qn-identify.qn-ghost {
+.is-wizard .qn-q.qn-ghost {
   position: absolute; z-index: 2; margin: 0; pointer-events: none;
   animation: qn-leave .26s cubic-bezier(.4, 0, .8, .2) both;
 }
@@ -48,13 +46,13 @@
   to { opacity: 0; transform: translateX(44px) rotate(.8deg); }
 }
 .is-wizard .qn-submit { position: relative; z-index: 3; }
-.is-wizard .qn-q, .is-wizard .qn-identify { scroll-margin-top: 88px; }
+.is-wizard .qn-q { scroll-margin-top: 88px; }
 
 /* Page courte (une question) : le pied de page reste collé en bas de l'écran */
 body:has(main.qn) { display: flex; flex-direction: column; min-height: 100dvh; }
 body:has(main.qn) main.qn { flex: 1 0 auto; }
 
-.qn-q, .qn-identify {
+.qn-q {
   min-width: 0; margin: 0; padding: clamp(20px, 3vw, 32px);
   background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink);
 }
@@ -88,7 +86,7 @@ body:has(main.qn) main.qn { flex: 1 0 auto; }
   background: var(--paper); color: var(--ink); font: inherit; font-size: 17px; resize: vertical;
 }
 
-.qn-q.is-invalid, .qn-identify.is-invalid { border-color: var(--tomato-deep); box-shadow: 6px 6px 0 var(--tomato-deep); }
+.qn-q.is-invalid { border-color: var(--tomato-deep); box-shadow: 6px 6px 0 var(--tomato-deep); }
 .qn-error { margin-top: 12px; font-weight: 700; color: var(--tomato-deep); }
 .qn-note { margin-top: 12px; font-size: 16px; font-weight: 600; color: var(--tomato-deep); }
 
