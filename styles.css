@@ -325,10 +325,17 @@ h1 { max-width: 13ch; margin-bottom: clamp(22px, 3vw, 34px); font-size: clamp(42
   background: var(--card); color: var(--ink); font-size: 18px;
 }
 .field input::placeholder { color: #7d7466; }
-/* Anti-spam Formspree (_gotcha) : invisible pour les humains */
+/* Anti-spam de la réception (_gotcha) : invisible pour les humains */
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .form-error { margin: 0; padding: 12px 16px; border: 2px solid var(--tomato-deep); border-radius: 14px; background: var(--card); color: var(--tomato-deep); font-weight: 700; }
 .field-help { margin: -2px 0 12px; font-size: 16px; color: var(--ink-soft); }
+/* Ville donnée par le lien : une ligne à la place de la question, et le lien pour la changer */
+.ville-choisie { margin: 0; }
+.ville-changer {
+  padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.ville-changer:hover { color: var(--tomato-deep); }
 /* Petit point devant les questions du formulaire */
 .signup-form legend { display: flex; align-items: center; gap: 10px; }
 .signup-form legend::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }

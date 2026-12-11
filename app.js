@@ -1,5 +1,6 @@
-// Quiz → inscription (Formspree) → question sur l'offre → merci.
-// Les réponses du quiz partent avec l'inscription.
+// Quiz → inscription (réception directe) → question sur l'offre → merci.
+// Les réponses du quiz partent avec l'inscription, comme la ville : donnée par le lien (?ville=paris), sinon
+// demandée dans le formulaire.
 
 const questions = [
   {
@@ -142,7 +143,7 @@ $("quizRestart").addEventListener("click", () => {
   stage.querySelector(".q-title").focus({ preventScroll: true });
 });
 
-// Envoi à Formspree (adresse : attribut action du formulaire), en deux temps reliés par candidature_id :
+// Envoi à la fonction Edge de réception, en deux temps reliés par candidature_id :
 // l'inscription (type = "candidature"), puis la réponse à la question sur l'offre (type = "prix").
 const form = $("signupForm");
 const pricePanel = $("pricePanel");
@@ -154,9 +155,56 @@ const submitBtn = form.querySelector('[type="submit"]');
 const submitLabel = submitBtn.querySelector(".btn-label");
 const submitText = submitLabel.textContent;
 
-const LANDING_VERSION = "v2"; // permet de comparer plusieurs versions de la landing dans Formspree
+// Réception directe : une fonction Edge, locale en dev et projet hébergé en prod. L'attribut action
+// porte l'adresse de production (utile sans JavaScript) ; en local, on vise l'instance Supabase locale.
+const RECEPTION_URL = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ? "http://127.0.0.1:55321/functions/v1/recevoir-formulaire"
+  : form.action;
+form.action = RECEPTION_URL;
+
+const LANDING_VERSION = "v3"; // permet de comparer plusieurs versions de la landing (v3 : la ville)
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 let candidate = null;
+
+// Ville (villes.js) : le lien la donne (?ville=auxerre), et la question du formulaire est alors remplacée par
+// « Pas à Auxerre ? », qui la fait réapparaître. Sans ville dans le lien, ou avec une ville qui n'est pas ouverte, la
+// question est posée. Les textes marqués data-ville-* parlent de la ville choisie ; sans ville, ils gardent ceux de la
+// page (Auxerre et Paris).
+const villeChamp = $("villeChamp");
+const villeChoisie = $("villeChoisie");
+const villeRadios = [...form.querySelectorAll('input[name="ville"]')];
+const VILLE_TEXTES = {
+  nom: ville => ville.nom,
+  a: ville => `à ${ville.nom}`,
+  titre: ville => ` à ${ville.nom}`
+};
+
+function afficherVille(ville) {
+  Object.entries(VILLE_TEXTES).forEach(([cle, texte]) => {
+    document.querySelectorAll(`[data-ville-${cle}]`).forEach(el => {
+      if (el.dataset.villeDefaut === undefined) el.dataset.villeDefaut = el.textContent;
+      el.textContent = ville ? texte(ville) : el.dataset.villeDefaut;
+    });
+  });
+}
+
+const villeCochee = () => window.chapitrrVille(villeRadios.find(radio => radio.checked)?.value);
+const villeDuLien = window.chapitrrVille(new URLSearchParams(window.location.search).get("ville"));
+if (villeDuLien) {
+  villeRadios.forEach(radio => { radio.checked = window.chapitrrVille(radio.value) === villeDuLien; });
+}
+// Une ville de villes.js sans choix dans le formulaire reste demandée : un champ requis ne peut pas être masqué.
+if (villeCochee()) {
+  villeChamp.hidden = true;
+  villeChoisie.hidden = false;
+}
+afficherVille(villeCochee());
+villeRadios.forEach(radio => radio.addEventListener("change", () => afficherVille(villeCochee())));
+$("villeChanger").addEventListener("click", () => {
+  villeChoisie.hidden = true;
+  villeChamp.hidden = false;
+  (villeRadios.find(radio => radio.checked) || villeRadios[0]).focus();
+});
 
 const newCandidatureId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 
@@ -185,20 +233,19 @@ function buildCandidature(id) {
   return data;
 }
 
-async function sendToFormspree(data) {
-  const response = await fetch(form.action, {
+async function sendToReception(data) {
+  const response = await fetch(RECEPTION_URL, {
     method: "POST",
     body: data,
     headers: { Accept: "application/json" }
   });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    const details = (body.errors || []).map(e => e.message).join(", ");
-    throw new Error(details || `HTTP ${response.status}`);
+    throw new Error(body.error || `HTTP ${response.status}`);
   }
 }
 
-// fetch lève une TypeError quand le réseau ne répond pas ; les autres erreurs viennent de Formspree
+// fetch lève une TypeError quand le réseau ne répond pas ; les autres erreurs viennent de la réception
 const errorText = (error, what) => error instanceof TypeError
   ? `Oups, ${what} n’est pas partie. Vérifiez votre connexion et réessayez.`
   : `Oups, ${what} n’est pas partie. Réessayez dans un instant.`;
@@ -225,7 +272,7 @@ form.addEventListener("submit", async event => {
   const data = buildCandidature(id);
 
   try {
-    await sendToFormspree(data);
+    await sendToReception(data);
   } catch (error) {
     console.error("Inscription non envoyée :", error);
     formError.textContent = errorText(error, "votre inscription");
@@ -259,7 +306,7 @@ priceButtons.forEach(button => button.addEventListener("click", async () => {
   data.append("_subject", `${pricePanel.dataset.offre} : ${candidate.prenom} a répondu « ${button.textContent.trim()} »`);
 
   try {
-    await sendToFormspree(data);
+    await sendToReception(data);
   } catch (error) {
     console.error("Réponse prix non envoyée :", error);
     priceError.textContent = errorText(error, "votre réponse");

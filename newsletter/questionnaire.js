@@ -1,7 +1,9 @@
 // Questionnaire de préparation de la 1re édition, envoyé par email aux inscrits.
-// Lien personnel : ?id=<identifiant de l'inscrit>&prenom=<prénom> (prénom facultatif).
+// Lien personnel : ?id=<identifiant de l'inscrit>&prenom=<prénom>&ville=<ville> (prénom et ville facultatifs).
+// La ville (villes.js) remplace Auxerre dans les textes marqués data-ville-* ; sans elle, la page parle d'Auxerre,
+// comme les liens envoyés avant la question de la ville.
 // Sans id, la page demande l'email d'inscription pour relier les réponses.
-// Envoi à Formspree (adresse : attribut action du formulaire), avec des champs à plat.
+// Envoi à la fonction Edge de réception, avec des champs à plat.
 
 const form = document.getElementById("qnForm");
 const thanks = document.getElementById("qnThanks");
@@ -16,9 +18,21 @@ const backBtn = document.getElementById("qnBack");
 const nextBtn = document.getElementById("qnNext");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Réception directe : une fonction Edge, locale en dev et projet hébergé en prod. L'attribut action
+// porte l'adresse de production ; en local, on vise l'instance Supabase locale.
+const RECEPTION_URL = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ? "http://127.0.0.1:55321/functions/v1/recevoir-formulaire"
+  : form.action;
+form.action = RECEPTION_URL;
+
 const params = new URLSearchParams(window.location.search);
 const participant = (params.get("id") || "").trim().slice(0, 100);
 const prenom = (params.get("prenom") || "").trim().slice(0, 40);
+const ville = window.chapitrrVille(params.get("ville"));
+if (ville) {
+  document.querySelectorAll("[data-ville-nom]").forEach(el => { el.textContent = ville.nom; });
+  document.querySelectorAll("[data-ville-a]").forEach(el => { el.textContent = `à ${ville.nom}`; });
+}
 
 // La validation est gérée ici, question par question (sans JavaScript, celle du navigateur s'applique)
 form.noValidate = true;
@@ -209,16 +223,15 @@ function buildAnswers() {
   return data;
 }
 
-async function sendToFormspree(data) {
-  const response = await fetch(form.action, {
+async function sendToReception(data) {
+  const response = await fetch(RECEPTION_URL, {
     method: "POST",
     body: data,
     headers: { Accept: "application/json" }
   });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    const details = (body.errors || []).map(e => e.message).join(", ");
-    throw new Error(details || `HTTP ${response.status}`);
+    throw new Error(body.error || `HTTP ${response.status}`);
   }
 }
 
@@ -248,10 +261,10 @@ form.addEventListener("submit", async event => {
 
   setSending(true);
   try {
-    await sendToFormspree(buildAnswers());
+    await sendToReception(buildAnswers());
   } catch (error) {
     console.error("Questionnaire non envoyé :", error);
-    // fetch lève une TypeError quand le réseau ne répond pas ; les autres erreurs viennent de Formspree
+    // fetch lève une TypeError quand le réseau ne répond pas ; les autres erreurs viennent de la réception
     formError.textContent = error instanceof TypeError
       ? "Oups, tes réponses ne sont pas parties. Vérifie ta connexion et réessaie."
       : "Oups, tes réponses ne sont pas parties. Réessaie dans un instant.";

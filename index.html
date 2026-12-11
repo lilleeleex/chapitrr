@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="4 personnes, 1 livre, 10 jours, puis 1 dîner ou 1 verre au choix. Une rencontre qui commence par une histoire. Première édition à Auxerre : inscriptions ouvertes.">
+    content="4 personnes, 1 livre, 10 jours, puis 1 dîner ou 1 verre au choix. Une rencontre qui commence par une histoire. Inscriptions ouvertes à Auxerre et à Paris.">
   <meta name="theme-color" content="#f7f1e5">
   <title>chapitrr. — Une histoire avant la rencontre</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
     <a class="brand" href="#top" aria-label="chapitrr., retour en haut">chapitrr<span>.</span></a>
     <nav class="nav-links" aria-label="Navigation principale">
       <a class="nav-link" href="#comment">Comment ça marche</a>
-      <a class="nav-link" href="#quiz">Le quiz</a>
+      <a class="nav-link" href="#quiz" hidden>Le quiz</a>
       <a class="btn btn-small" href="#inscription">Participer</a>
     </nav>
   </header>
@@ -63,7 +63,7 @@
             commencé</strong>.</p>
 
         <div class="hero-actions">
-          <a class="btn" href="#inscription"><span>Participer à la 1<sup>re</sup> édition</span> <span aria-hidden="true">→</span></a>
+          <a class="btn" href="#inscription"><span>Rejoindre une table</span> <span aria-hidden="true">→</span></a>
           <p class="cta-note hand">
             <svg class="arrow" viewBox="0 0 48 40" aria-hidden="true">
               <path d="M44 6c-4 16-18 26-38 24" />
@@ -105,7 +105,7 @@
               <figcaption class="hand">on passe à table</figcaption>
             </figure>
           </div>
-          <p class="sticky-note"><span class="hand">1<sup>re</sup> édition</span> <strong>Auxerre · 2026</strong></p>
+          <p class="sticky-note"><span class="hand">Inscriptions ouvertes</span> <strong data-ville-nom>Auxerre · Paris</strong></p>
         </div>
         <div class="slider-nav" role="group" aria-label="Choisir une photo">
           <button class="slider-dot" type="button" aria-pressed="true" aria-label="Photo 1 : le livre arrive">1</button>
@@ -190,7 +190,7 @@
       </ol>
 
       <div class="section-cta">
-        <a class="btn" href="#inscription"><span>Participer à la 1<sup>re</sup> édition</span> <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#inscription"><span>Rejoindre une table</span> <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -243,7 +243,7 @@
       <p class="idea-hand hand">Le livre n’est pas la destination. C’est le point de départ.</p>
     </section>
 
-    <section class="section quiz" id="quiz" aria-labelledby="quiz-title">
+    <section class="section quiz" id="quiz" aria-labelledby="quiz-title" hidden>
       <div class="section-head">
         <h2 id="quiz-title">Faisons <em>connaissance</em></h2>
         <p class="section-lead">Vos réponses nous disent ce que vous cherchez dans une rencontre et la place que vous
@@ -289,20 +289,33 @@
 
     <section class="section signup" id="inscription" aria-labelledby="signup-title">
       <div class="signup-inner">
-        <p class="badge"><span class="hand">1<sup>re</sup> édition</span> Auxerre · 2026</p>
-        <h2 id="signup-title">Rejoignez la <em>1<sup>re</sup> édition</em></h2>
-        <p class="section-lead"><strong>16&nbsp;places</strong> à Auxerre pour les tout premiers convives. Les inscriptions
-          sont ouvertes&nbsp;: on s’occupe de réunir les bonnes personnes autour de la table&nbsp;!</p>
+        <p class="badge"><span class="hand">Inscriptions ouvertes</span> <span data-ville-nom>Auxerre · Paris</span></p>
+        <h2 id="signup-title">Rejoignez <em>chapitrr.</em><span data-ville-titre></span></h2>
+        <p class="section-lead">Les inscriptions sont ouvertes <span data-ville-a>à Auxerre et à Paris</span>&nbsp;: on
+          s’occupe de réunir les bonnes personnes autour de la table&nbsp;!</p>
 
         <div class="offer">
           <p class="offer-tag hand">Offert&nbsp;!</p>
-          <h3>Première édition offerte</h3>
+          <h3>Votre première table offerte</h3>
           <p>Le livre, sa livraison et l’organisation sont pris en charge par chapitrr. Seule votre consommation au
             restaurant ou au bar reste à votre charge.</p>
         </div>
 
-        <form class="signup-form" id="signupForm" action="https://formspree.io/f/xaeqwzon" method="POST">
+        <form class="signup-form" id="signupForm" action="https://vjczlgyyrzjgarfrjknd.supabase.co/functions/v1/recevoir-formulaire" method="POST">
           <input type="hidden" name="type" value="candidature">
+          <!-- Ville : demandée ici, sauf quand le lien la donne (?ville=paris, voir villes.js et app.js). -->
+          <fieldset class="field wide" id="villeChamp">
+            <legend>Dans quelle ville&nbsp;?</legend>
+            <p class="field-help">chapitrr. réunit des tables ville par ville&nbsp;: pour l’instant, à Auxerre et à
+              Paris.</p>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="ville" value="Auxerre" required><span>Auxerre</span></label>
+              <label class="chip"><input type="radio" name="ville" value="Paris"><span>Paris</span></label>
+            </div>
+          </fieldset>
+          <p class="field-help wide ville-choisie" id="villeChoisie" hidden>Inscription pour les tables <span
+              data-ville-a></span>. <button class="ville-changer" type="button" id="villeChanger">Pas à <span
+                data-ville-nom></span>&nbsp;?</button></p>
           <div class="field">
             <label for="prenom">Prénom</label>
             <input id="prenom" name="prenom" type="text" autocomplete="given-name" placeholder="Camille" required>
@@ -349,17 +362,17 @@
           <p class="form-error wide" id="signupError" role="alert" hidden></p>
           <button class="btn btn-big wide" type="submit"><span class="btn-label">Je participe</span> <span
               aria-hidden="true">→</span></button>
-          <p class="privacy-note wide">Vos réponses servent uniquement à organiser la première édition, à composer les
-            tables et à vous recontacter à son sujet. Elles ne sont ni vendues ni partagées. Vous pouvez demander leur
+          <p class="privacy-note wide">Vos réponses servent uniquement à composer les tables, à organiser les rencontres
+            et à vous recontacter à leur sujet. Elles ne sont ni vendues ni partagées. Vous pouvez demander leur
             suppression à tout moment. <a href="confidentialite.html">Politique de confidentialité</a></p>
         </form>
 
-        <div class="success" id="pricePanel" data-prix="9,90" data-offre="Prix 9,90 € (éditions suivantes)" hidden
+        <div class="success" id="pricePanel" data-prix="9,90" data-offre="Prix 9,90 € (tables suivantes)" hidden
           tabindex="-1">
           <p class="hand">Inscription enregistrée&nbsp;!</p>
           <h3>Une dernière question, <span class="js-prenom"></span></h3>
-          <p>La première édition est offerte. Pour les suivantes, nous cherchons le prix juste, et votre avis compte.</p>
-          <p class="price-question" id="priceQuestion">Si votre place à une prochaine édition était proposée à
+          <p>Votre première table est offerte. Pour les suivantes, nous cherchons le prix juste, et votre avis compte.</p>
+          <p class="price-question" id="priceQuestion">Si votre place à une prochaine table était proposée à
             <mark>9,90&nbsp;€</mark> (livre, livraison et organisation compris, consommation non comprise),
             souhaiteriez-vous participer&nbsp;?</p>
           <div class="price-options" role="group" aria-labelledby="priceQuestion">
@@ -373,8 +386,8 @@
         <div class="success" id="thanksPanel" hidden tabindex="-1">
           <p class="hand">C’est noté&nbsp;!</p>
           <h3>Merci <span class="js-prenom"></span>.</h3>
-          <p>Votre inscription à la première édition est bien enregistrée. Nous reviendrons vers vous par email pour la
-            suite.</p>
+          <p>Votre inscription<span data-ville-titre></span> est bien enregistrée. Nous reviendrons vers vous par email
+            pour la suite.</p>
         </div>
       </div>
     </section>
@@ -383,11 +396,12 @@
   <footer class="footer">
     <span class="brand">chapitrr<span>.</span></span>
     <span class="hand">Une histoire avant la rencontre.</span>
-    <span>Auxerre · 2026 · <a href="confidentialite.html">Confidentialité</a><span data-consent-open hidden> · <button
+    <span><span data-ville-nom>Auxerre · Paris</span> · <a href="confidentialite.html">Confidentialité</a><span data-consent-open hidden> · <button
           class="consent-link" type="button">Gérer les cookies</button></span></span>
   </footer>
 
   <script src="analytics.js"></script>
+  <script src="villes.js"></script>
   <script src="app.js"></script>
 </body>
 

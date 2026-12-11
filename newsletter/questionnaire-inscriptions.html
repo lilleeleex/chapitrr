@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Questionnaire de préparation de la première édition de chapitrr., réservé aux inscrits.">
+  <meta name="description" content="Questionnaire de préparation de chapitrr., réservé aux inscrits.">
   <meta name="theme-color" content="#f7f1e5">
   <title>Faisons un peu connaissance — chapitrr.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,17 +28,17 @@
 
   <main class="qn">
     <section class="qn-intro" aria-labelledby="qn-title">
-      <p class="kicker hand"><span>1<sup>re</sup> édition · Auxerre</span></p>
+      <p class="kicker hand"><span data-ville-nom>Auxerre</span></p>
       <h1 id="qn-title">Faisons un peu <mark>connaissance</mark>&nbsp;!</h1>
       <p class="qn-hello" id="qnHello">Merci d’avoir rejoint l’aventure chapitrr&nbsp;!</p>
-      <p>Avant de préparer cette première édition à Auxerre, j’aimerais en découvrir un peu plus sur tes goûts et tes
-        envies. Tes réponses m’aideront à choisir les livres, à composer les groupes de quatre et à organiser les
+      <p>Avant de préparer les tables <span data-ville-a>à Auxerre</span>, j’aimerais en découvrir un peu plus sur tes
+        goûts et tes envies. Tes réponses m’aideront à choisir les livres, à composer les groupes de quatre et à organiser les
         rencontres.</p>
       <p class="qn-meta"><span class="qn-time">Environ 3&nbsp;minutes</span> <span class="hand">Pas de bonnes ou de
           mauvaises réponses&nbsp;: réponds simplement selon tes envies&nbsp;!</span></p>
     </section>
 
-    <form class="qn-form" id="qnForm" action="https://formspree.io/f/mnpjvonl" method="POST">
+    <form class="qn-form" id="qnForm" action="https://vjczlgyyrzjgarfrjknd.supabase.co/functions/v1/recevoir-formulaire" method="POST">
       <input type="hidden" name="type" value="questionnaire">
       <input type="hidden" name="participant" id="qnParticipant">
 
@@ -181,7 +181,6 @@
           <label class="chip"><input type="radio" name="energie" value="introverti" required><span><span aria-hidden="true">🌙</span> Introverti(e)</span></label>
           <label class="chip"><input type="radio" name="energie" value="extraverti"><span><span aria-hidden="true">☀️</span> Extraverti(e)</span></label>
           <label class="chip"><input type="radio" name="energie" value="ambiverti"><span><span aria-hidden="true">🌗</span> Ambiverti(e)</span></label>
-          <label class="chip"><input type="radio" name="energie" value="non-precise"><span>Je ne préfère pas répondre</span></label>
         </div>
         <p class="qn-error" role="alert" hidden></p>
       </fieldset>
@@ -210,7 +209,6 @@
           <label class="chip"><input type="checkbox" name="temps_libres" value="psychologie"><span><span aria-hidden="true">🧠</span> Psychologie ou développement personnel</span></label>
           <label class="chip"><input type="checkbox" name="temps_libres" value="benevolat"><span><span aria-hidden="true">🤝</span> Bénévolat ou causes sociales</span></label>
           <label class="chip"><input type="checkbox" name="temps_libres" value="jeux-societe"><span><span aria-hidden="true">🎲</span> Jeux de société</span></label>
-          <label class="chip"><input type="checkbox" name="temps_libres" value="non-precise" data-exclusive><span>Je ne préfère pas répondre</span></label>
         </div>
         <p class="qn-error" role="alert" hidden></p>
       </fieldset>
@@ -229,7 +227,6 @@
           <label class="chip"><input type="checkbox" name="qualites" value="style"><span><span aria-hidden="true">🕶️</span> Stylé(e)</span></label>
           <label class="chip"><input type="checkbox" name="qualites" value="chaleureux"><span><span aria-hidden="true">🤗</span> Chaleureux(se)</span></label>
           <label class="chip"><input type="checkbox" name="qualites" value="optimiste"><span><span aria-hidden="true">☀️</span> Optimiste</span></label>
-          <label class="chip"><input type="checkbox" name="qualites" value="non-precise" data-exclusive><span>Je ne préfère pas répondre</span></label>
         </div>
         <p class="qn-error" role="alert" hidden></p>
       </fieldset>
@@ -244,8 +241,8 @@
       </fieldset>
 
       <fieldset class="qn-q" data-min="1" aria-describedby="q13-hint">
-        <legend><span class="qn-num" aria-hidden="true">13</span> Quand serais-tu généralement disponible pour la
-          rencontre à Auxerre&nbsp;?</legend>
+        <legend><span class="qn-num" aria-hidden="true">13</span> <span>Quand serais-tu généralement disponible pour la
+          rencontre <span data-ville-a>à Auxerre</span>&nbsp;?</span></legend>
         <p class="qn-hint" id="q13-hint">Plusieurs réponses possibles.</p>
         <div class="chips">
           <label class="chip"><input type="checkbox" name="disponibilites" value="semaine-soir"><span><span aria-hidden="true">🌙</span> Du lundi au jeudi soir</span></label>
@@ -259,8 +256,8 @@
       </fieldset>
 
       <fieldset class="qn-q" data-required aria-describedby="q14-hint">
-        <legend><span class="qn-num" aria-hidden="true">14</span> Confirmes-tu ton envie de participer à cette première
-          édition de chapitrr&nbsp;?</legend>
+        <legend><span class="qn-num" aria-hidden="true">14</span> <span>Confirmes-tu ton envie de participer à chapitrr.
+          <span data-ville-a>à Auxerre</span>&nbsp;?</span></legend>
         <p class="qn-hint" id="q14-hint">Une seule réponse.</p>
         <div class="chips">
           <label class="chip"><input type="radio" name="participation" value="oui" required><span><span aria-hidden="true">✅</span> Oui, je suis partant(e)&nbsp;!</span></label>
@@ -285,7 +282,7 @@
           <button class="btn btn-big" type="submit"><span class="btn-label">Envoyer mes réponses</span> <span
               aria-hidden="true">→</span></button>
         </div>
-        <p class="privacy-note">Tes réponses servent uniquement à préparer la première édition&nbsp;: choix des livres,
+        <p class="privacy-note">Tes réponses servent uniquement à préparer ta table&nbsp;: choix des livres,
           composition des groupes et organisation des rencontres. <a href="../confidentialite.html">Politique de
             confidentialité</a></p>
       </div>
@@ -302,9 +299,10 @@
   <footer class="footer">
     <span class="brand">chapitrr<span>.</span></span>
     <span class="hand">Une histoire avant la rencontre.</span>
-    <span>Auxerre · 2026 · <a href="../confidentialite.html">Confidentialité</a></span>
+    <span><span data-ville-nom>Auxerre</span> · <a href="../confidentialite.html">Confidentialité</a></span>
   </footer>
 
+  <script src="../villes.js"></script>
   <script src="questionnaire.js"></script>
 </body>
 
