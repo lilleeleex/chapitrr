@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Questionnaire de satisfaction de chapitrr., réservé aux convives d’une table.">
+  <meta name="theme-color" content="#f7f1e5">
+  <title>Alors, cette table ? — chapitrr.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600..900,0..100,0..1;1,9..144,600..900,0..100,0..1&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="questionnaire.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+  <header class="nav is-scrolled">
+    <a class="brand" href="../index.html" aria-label="chapitrr., accueil">chapitrr<span>.</span></a>
+    <div class="qn-progress" role="progressbar" aria-label="Avancement du questionnaire" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="qn-progress-fill"></span>
+    </div>
+  </header>
+
+  <main class="qn">
+    <section class="qn-intro" aria-labelledby="qn-title">
+      <p class="kicker hand">Après ta table</p>
+      <h1 id="qn-title">Alors, cette <mark>table</mark>&nbsp;?</h1>
+      <p class="qn-hello" id="qnHello">Merci d’avoir partagé cette table&nbsp;!</p>
+      <p>Quelques questions pour savoir comment tu l’as vécue, et ce qui te ferait envie pour la suite. Tes réponses ne
+        sont lues que par moi&nbsp;: tes convives ne les verront pas.</p>
+      <p class="qn-meta"><span class="qn-time">Moins d’une minute</span></p>
+    </section>
+
+    <form class="qn-form" id="qnForm" action="https://vjczlgyyrzjgarfrjknd.supabase.co/functions/v1/recevoir-formulaire" method="POST">
+      <input type="hidden" name="type" value="satisfaction">
+      <input type="hidden" name="participant" id="qnParticipant">
+      <input type="hidden" name="table" id="qnTable">
+
+      <fieldset class="qn-q" data-required aria-describedby="s1-hint">
+        <legend><span class="qn-num" aria-hidden="true">1</span> Dans l’ensemble, comment as-tu trouvé ta table&nbsp;?</legend>
+        <p class="qn-hint" id="s1-hint">Une seule réponse.</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="note" value="1" required><span><span aria-hidden="true">😕</span> Décevante</span></label>
+          <label class="chip"><input type="radio" name="note" value="2"><span><span aria-hidden="true">😐</span> Bof</span></label>
+          <label class="chip"><input type="radio" name="note" value="3"><span><span aria-hidden="true">🙂</span> Correcte</span></label>
+          <label class="chip"><input type="radio" name="note" value="4"><span><span aria-hidden="true">😊</span> Très bien</span></label>
+          <label class="chip"><input type="radio" name="note" value="5"><span><span aria-hidden="true">🤩</span> Géniale</span></label>
+        </div>
+        <p class="qn-error" role="alert" hidden></p>
+      </fieldset>
+
+      <fieldset class="qn-q" data-required aria-describedby="s2-hint">
+        <legend><span class="qn-num" aria-hidden="true">2</span> Le livre t’a plu&nbsp;?</legend>
+        <p class="qn-hint" id="s2-hint">Une seule réponse.</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="livre" value="adore" required><span><span aria-hidden="true">😍</span> Je l’ai adoré</span></label>
+          <label class="chip"><input type="radio" name="livre" value="aime"><span><span aria-hidden="true">🙂</span> Je l’ai bien aimé</span></label>
+          <label class="chip"><input type="radio" name="livre" value="mitige"><span><span aria-hidden="true">🤔</span> Mitigé</span></label>
+          <label class="chip"><input type="radio" name="livre" value="pas-aime"><span><span aria-hidden="true">🙁</span> Je ne l’ai pas aimé</span></label>
+        </div>
+        <p class="qn-error" role="alert" hidden></p>
+      </fieldset>
+
+      <fieldset class="qn-q" data-required aria-describedby="s3-hint">
+        <legend><span class="qn-num" aria-hidden="true">3</span> Recommanderais-tu chapitrr. à un(e) ami(e)&nbsp;?</legend>
+        <p class="qn-hint" id="s3-hint">De 0 (pas du tout) à 10 (sans hésiter).</p>
+        <div class="chips is-echelle">
+          <label class="chip"><input type="radio" name="recommandation" value="0" required><span>0</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="1"><span>1</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="2"><span>2</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="3"><span>3</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="4"><span>4</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="5"><span>5</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="6"><span>6</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="7"><span>7</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="8"><span>8</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="9"><span>9</span></label>
+          <label class="chip"><input type="radio" name="recommandation" value="10"><span>10</span></label>
+        </div>
+        <p class="qn-error" role="alert" hidden></p>
+      </fieldset>
+
+      <fieldset class="qn-q" data-required aria-describedby="s4-hint">
+        <legend><span class="qn-num" aria-hidden="true">4</span> Envie d’une prochaine table&nbsp;?</legend>
+        <p class="qn-hint" id="s4-hint">Une seule réponse.</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="prochaine_table" value="oui" required><span><span aria-hidden="true">🙌</span> Oui&nbsp;!</span></label>
+          <label class="chip"><input type="radio" name="prochaine_table" value="peut-etre"><span><span aria-hidden="true">🤔</span> Peut-être</span></label>
+          <label class="chip"><input type="radio" name="prochaine_table" value="non"><span><span aria-hidden="true">🙅</span> Non, pas pour le moment</span></label>
+        </div>
+        <p class="qn-error" role="alert" hidden></p>
+      </fieldset>
+
+      <fieldset class="qn-q" data-required aria-describedby="s5-hint">
+        <legend><span class="qn-num" aria-hidden="true">5</span> Pour la prochaine, tu préférerais…</legend>
+        <p class="qn-hint" id="s5-hint">Une seule réponse.</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="avec_qui" value="nouvelles-personnes" required><span><span aria-hidden="true">✨</span> Rencontrer de nouvelles personnes</span></label>
+          <label class="chip"><input type="radio" name="avec_qui" value="memes-convives"><span><span aria-hidden="true">🤝</span> Retrouver mes convives</span></label>
+          <label class="chip"><input type="radio" name="avec_qui" value="melange"><span><span aria-hidden="true">🎨</span> Un mélange des deux</span></label>
+          <label class="chip"><input type="radio" name="avec_qui" value="peu-importe"><span><span aria-hidden="true">🎁</span> Peu importe</span></label>
+        </div>
+        <p class="qn-error" role="alert" hidden></p>
+      </fieldset>
+
+      <fieldset class="qn-q" aria-describedby="s6-hint">
+        <legend><span class="qn-num" aria-hidden="true">6</span> Un mot pour la suite&nbsp;?</legend>
+        <p class="qn-hint" id="s6-hint">Réponse libre, facultative&nbsp;: ce que tu as aimé, ce qu’on pourrait améliorer, tes
+          envies pour les prochaines tables…</p>
+        <label class="qn-textarea-label" for="qnMot">Ta réponse</label>
+        <textarea id="qnMot" name="mot" rows="4" maxlength="1000"></textarea>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true">
+        <label for="qnGotcha">Ne pas remplir ce champ</label>
+        <input id="qnGotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="qn-submit">
+        <p class="form-error" id="qnFormError" role="alert" hidden></p>
+        <div class="qn-actions">
+          <div class="qn-nav">
+            <button class="btn qn-back" type="button" id="qnBack">← Retour</button>
+            <button class="btn btn-big qn-next" type="button" id="qnNext" disabled>Continuer <span
+                aria-hidden="true">→</span></button>
+          </div>
+          <button class="btn btn-big" type="submit"><span class="btn-label">Envoyer mon avis</span> <span
+              aria-hidden="true">→</span></button>
+        </div>
+        <p class="privacy-note">Tes réponses servent uniquement à améliorer les prochaines tables&nbsp;; tes convives ne
+          les voient pas. <a href="../confidentialite.html">Politique de confidentialité</a></p>
+      </div>
+    </form>
+
+    <div class="success qn-thanks" id="qnSansLien" hidden>
+      <p class="hand">Il manque ton lien personnel</p>
+      <h2>Ce questionnaire s’ouvre avec ton lien personnel.</h2>
+      <p>Tu l’as reçu par e-mail après ta table. Tu ne le retrouves pas&nbsp;? Écris-moi à
+        <a href="mailto:contact@chapitrr.fr">contact@chapitrr.fr</a>.</p>
+    </div>
+
+    <div class="success qn-thanks" id="qnThanks" hidden tabindex="-1">
+      <p class="hand">Merci pour ton avis&nbsp;!</p>
+      <h2>À très bientôt<span class="js-prenom"></span>.</h2>
+      <p>Tes réponses m’aident beaucoup à préparer les prochaines tables.</p>
+      <p class="qn-signature hand">Leeroy de chapitrr.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span class="brand">chapitrr<span>.</span></span>
+    <span class="hand">Une histoire avant la rencontre.</span>
+    <span><a href="../confidentialite.html">Confidentialité</a></span>
+  </footer>
+
+  <script src="satisfaction.js"></script>
+</body>
+
+</html>

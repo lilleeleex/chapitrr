@@ -215,6 +215,44 @@ Toutes les questions sont obligatoires sauf la 12 (sujets à éviter). La tranch
 
 Si quelqu'un répond deux fois, Formspree garde les deux envois : retiens le plus récent pour un même `participant`.
 
+## Questionnaire de satisfaction (`newsletter/`)
+
+Page envoyée par e-mail aux convives le lendemain de leur table, à 10 h : comment ils l'ont vécue, et ce qui leur ferait envie pour la suite. Page : `newsletter/questionnaire-satisfaction.html`, avec `satisfaction.js` ; elle reprend `../styles.css` et `questionnaire.css`, et se déroule question par question comme le questionnaire des inscrits. Pas de mesure d'audience, `noindex`.
+
+L'e-mail « Alors, cette table, Camille ? » part de la base (voir le README de l'admin, « E-mails automatiques ») ; l'admin peut aussi l'envoyer et relancer ceux qui n'ont pas répondu, depuis la carte de la table.
+
+### Lien personnel
+
+```
+https://chapitrr.fr/newsletter/questionnaire-satisfaction.html?id=<candidature_id>&prenom=<prénom>&table=<id de la table>
+```
+
+- `id` : le `candidature_id` de la personne, comme pour le questionnaire des inscrits ;
+- `prenom` : facultatif, il personnalise l'accueil et le message de fin ;
+- `table` : l'identifiant de la table (UUID). Une personne peut avoir plusieurs tables : l'avis porte sur celle-ci.
+- **Sans `id` ou sans `table` valide**, la page n'affiche pas les questions mais un message : le questionnaire s'ouvre avec le lien reçu par e-mail.
+
+La base vérifie la candidature, sa place à la table et la table tenue (archivée le lendemain de la rencontre à 6 h). Sinon elle refuse, sans rien enregistrer et avec le même message dans tous les cas : « Ce lien ne correspond à aucune de tes tables passées ». Sur `localhost` ou `127.0.0.1`, la page envoie vers la fonction de l'instance locale (`http://127.0.0.1:55321`).
+
+### Données reçues
+
+Les réponses partent vers la fonction Edge `recevoir-formulaire`, avec `type = satisfaction`. Elles vont dans `private.questionnaire_responses` (questionnaire `satisfaction`, avec la table), et l'envoi complet dans `private.form_submissions`. Seul l'admin les lit, sur la carte de la table ; jamais les autres convives.
+
+| Champ | Valeurs |
+|---|---|
+| `type` | `satisfaction` |
+| `participant` | l'`id` du lien |
+| `table` | la `table` du lien |
+| `prenom` | le prénom du lien, s'il y en a un |
+| `note` | `1` (décevante) à `5` (géniale) |
+| `livre` | `adore`, `aime`, `mitige`, `pas-aime` |
+| `recommandation` | `0` à `10` : recommanderait chapitrr. à un(e) ami(e) |
+| `prochaine_table` | `oui`, `peut-etre`, `non` |
+| `avec_qui` | `nouvelles-personnes`, `memes-convives` (retrouver ses convives), `melange`, `peu-importe` |
+| `mot` | texte libre, facultatif (1 000 caractères au plus) |
+
+Toutes les questions sont obligatoires sauf le mot. Si quelqu'un répond deux fois, les deux réponses sont gardées : l'admin lit la plus récente.
+
 ## Photos du hero
 
 Le hero est un slider de 3 polaroids qui illustrent les étapes 2 à 4 : le livre qui arrive, la lecture, le dîner. Il défile seul pendant deux tours, puis s'arrête. Il s'arrête aussi dès qu'on clique, et au survol. Il ne défile jamais si l'utilisateur a demandé moins d'animations.
