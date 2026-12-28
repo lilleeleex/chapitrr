@@ -166,6 +166,67 @@ const LANDING_VERSION = "v3"; // permet de comparer plusieurs versions de la lan
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 let candidate = null;
 
+// Provenance (attribution marketing) : la première et la dernière visite identifiables (utm_source non vide) partent avec
+// l'inscription (first_touch_*, last_touch_*), en plus des utm_* de la page. Les quatre champs d'une visite restent
+// groupés. Elles sont gardées 90 jours dans ce navigateur (clé chapitrr_attribution : les seules valeurs de campagne, sans
+// identifiant ni historique), puis effacées après l'inscription. Sans stockage, l'adresse de la page suffit.
+// Réversible : avec ATTRIBUTION_MEMOIRE = false, plus rien n'est écrit dans le navigateur (la clé est effacée) et seule
+// l'adresse de la page compte. Voir « Provenance des candidatures » dans le README de l'admin.
+const ATTRIBUTION_MEMOIRE = true;
+const ATTRIBUTION_CLE = "chapitrr_attribution";
+const ATTRIBUTION_DUREE = 90 * 24 * 60 * 60 * 1000;
+const ATTRIBUTION_CHAMPS = ["source", "medium", "campaign", "content"];
+const ATTRIBUTION_MAX = 200; // la base refuse au-delà : une valeur plus longue est coupée ici
+
+function blocAttribution(lire) {
+  const bloc = {};
+  ATTRIBUTION_CHAMPS.forEach(champ => {
+    const valeur = String(lire(champ) ?? "").trim().slice(0, ATTRIBUTION_MAX);
+    if (valeur) bloc[champ] = valeur;
+  });
+  return bloc.source ? bloc : null;
+}
+
+// Une visite gardée : son bloc, et sa date (au-delà de 90 jours, elle est oubliée).
+function visiteGardee(saved) {
+  if (!saved || typeof saved !== "object" || !(Date.now() - Number(saved.date) < ATTRIBUTION_DUREE)) return null;
+  const bloc = blocAttribution(champ => saved[champ]);
+  return bloc ? { ...bloc, date: Number(saved.date) } : null;
+}
+
+function lireAttribution() {
+  try {
+    if (!ATTRIBUTION_MEMOIRE) {
+      localStorage.removeItem(ATTRIBUTION_CLE);
+      return { first: null, last: null };
+    }
+    const saved = JSON.parse(localStorage.getItem(ATTRIBUTION_CLE)) || {};
+    return { first: visiteGardee(saved.first), last: visiteGardee(saved.last) };
+  } catch (error) {
+    return { first: null, last: null }; // stockage indisponible ou illisible : l'adresse de la page suffit
+  }
+}
+
+function ecrireAttribution(valeur) {
+  if (!ATTRIBUTION_MEMOIRE) return;
+  try {
+    if (valeur) localStorage.setItem(ATTRIBUTION_CLE, JSON.stringify(valeur));
+    else localStorage.removeItem(ATTRIBUTION_CLE);
+  } catch (error) {
+    // stockage indisponible : l'attribution reste en mémoire pour cette page
+  }
+}
+
+// Visite identifiable : elle devient la dernière, et la première s'il n'y en a pas encore. Sinon, rien ne change.
+let attribution = lireAttribution();
+const visiteCourante = blocAttribution(champ => new URLSearchParams(window.location.search).get(`utm_${champ}`));
+if (visiteCourante) {
+  const visite = { ...visiteCourante, date: Date.now() };
+  attribution = { first: attribution.first || visite, last: visite };
+}
+// Réécrite à chaque passage : une visite de plus de 90 jours ou illisible disparaît aussi du navigateur.
+ecrireAttribution(attribution.first || attribution.last ? attribution : null);
+
 // Ville (villes.js) : le lien la donne (?ville=auxerre), et la question du formulaire est alors remplacée par
 // « Pas à Auxerre ? », qui la fait réapparaître. Sans ville dans le lien, ou avec une ville qui n'est pas ouverte, la
 // question est posée. Les textes marqués data-ville-* parlent de la ville choisie ; sans ville, ils gardent ceux de la
@@ -228,6 +289,12 @@ function buildCandidature(id) {
     const value = params.get(key);
     if (value) data.append(key, value);
   });
+  [["first_touch_", attribution.first], ["last_touch_", attribution.last]].forEach(([prefixe, visite]) => {
+    if (!visite) return;
+    ATTRIBUTION_CHAMPS.forEach(champ => {
+      if (visite[champ]) data.append(`${prefixe}${champ}`, visite[champ]);
+    });
+  });
 
   data.append("_subject", `Nouvelle inscription : ${prenom}`);
   return data;
@@ -288,6 +355,8 @@ form.addEventListener("submit", async event => {
   }
 
   candidate = { id, prenom: data.get("prenom"), email: data.get("email"), formule: data.get("formule") };
+  // L'attribution est désormais celle de la candidature : le navigateur l'oublie.
+  ecrireAttribution(null);
   signal("signup-completed");
   showPanel(pricePanel);
 });
