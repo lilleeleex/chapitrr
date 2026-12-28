@@ -64,7 +64,7 @@ Le formulaire envoie vers la fonction Edge `recevoir-formulaire` : `https://vjcz
 Le parcours après le formulaire se fait en trois temps :
 
 1. **La candidature** part dès que le formulaire est validé (envoi `type = candidature`).
-2. **La question sur le prix** s'affiche. La première table de chacun est offerte, et on demande : « Si votre place à une prochaine table était proposée à 9,90 € (livre, livraison et organisation compris, consommation non comprise), souhaiteriez-vous participer ? ». Un clic sur Oui, clairement / Peut-être / Non envoie la réponse (envoi `type = prix`).
+2. **La question sur le prix** s'affiche. Pour la première table de chacun, le prêt et la livraison du livre sont offerts, et on demande : « Si votre place à une prochaine table était proposée à 9,90 € (prêt et livraison du livre compris, consommation non comprise), souhaiteriez-vous participer ? ». Un clic sur Oui, clairement / Peut-être / Non envoie la réponse (envoi `type = prix`).
 3. **Le merci** s'affiche tout à la fin.
 
 Chaque candidat qui répond au prix génère donc **deux envois**, reliés par le même `candidature_id` (et le même email). La candidature est enregistrée même si la personne ne répond pas au prix. Il n'y a plus de quota mensuel : les deux envois vont dans la base.
