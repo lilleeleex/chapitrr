@@ -8,7 +8,8 @@ Site statique, sans framework ni étape de build :
 |---|---|
 | `index.html` | La landing |
 | `confidentialite.html` | La politique de confidentialité |
-| `styles.css` | Les styles des deux pages |
+| `faq.html` | Les questions fréquentes |
+| `styles.css` | Les styles des trois pages |
 | `app.js` | Quiz, slider, ville, envoi des inscriptions à la fonction de réception |
 | `villes.js` | Les villes ouvertes, reconnues dans les liens de la landing et du questionnaire (voir « La ville ») |
 | `analytics.js` | Bandeau de consentement et mesure d'audience PostHog |
@@ -24,6 +25,7 @@ Sur l'hébergement, n'envoie **que ces fichiers et le dossier `newsletter/`** (q
 - **Typo détendue** : Fraunces en version « soft » et « wonky » pour les titres, Caveat (manuscrite) pour les notes dans la marge, Figtree pour le texte.
 - **L'essentiel est surligné**, comme dans un livre annoté : surligneur jaune, cercles et flèches dessinés à la main, post-it « Inscriptions ouvertes » avec la ville.
 - **Le parcours** : hero → comment ça marche (4 étapes) → l'idée → quiz → inscription. Le bouton « Participer » est présent dans la barre du haut, le hero, après les étapes et à la fin du quiz.
+- **La FAQ** (page à part `faq.html`, pour ne pas allonger la landing ; liens « FAQ » dans la barre du haut et le pied de page de la landing, bouton « Rejoindre une table » vers `index.html#inscription`) : dix questions pratiques (lecture, prix, choix du livre, livraison, retour du livre dans la box chapitrr. du lieu de rencontre, composition des tables, rencontre amoureuse ou amicale, date et lieu, empêchement, données). Des cartes `<details>` natives : sans JavaScript, accessibles au clavier, plusieurs ouvertes à la fois, ouverture animée là où le navigateur sait animer `::details-content` (sinon ouverture directe). Comme `confidentialite.html`, la page ne charge aucun script : ni PostHog ni bandeau de consentement. Le prix des tables suivantes n'y figure pas tant qu'il est en test.
 - **Des questions pensées pour le test** : chaque question du quiz et du formulaire alimente une couche du matching ou une hypothèse à valider (voir plus bas).
 
 ## Ce que mesurent les questions
