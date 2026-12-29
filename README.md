@@ -181,7 +181,7 @@ https://chapitrr.fr/newsletter/questionnaire-inscriptions.html?id=<identifiant>&
 
 - `id` : utilise le **`candidature_id`** de l'inscrit (par exemple `mux42272-fa138`). Il est opaque, ce qui évite de mettre l'email dans l'URL : les URL se retrouvent dans l'historique du navigateur et les journaux des serveurs. La réponse est rattachée à la candidature par cet identifiant, et par lui seul.
 - `prenom` : facultatif, il personnalise l'accueil (« Merci d'avoir rejoint l'aventure, Camille ! ») et le message de fin. Encode-le s'il contient des accents ou des espaces (`Jos%C3%A9`, `Anne%20Marie`). La plupart des outils d'emailing le font tout seuls avec une variable de fusion.
-- `ville` : facultative, le nom de la ville de la candidature (`Auxerre`, `Paris`, voir `villes.js`). L'en-tête, l'intro et les questions 13 et 14 en parlent ; sans elle (liens d'avant la question), la page parle d'Auxerre.
+- `ville` : facultative, le nom de la ville de la candidature (`Auxerre`, `Paris`, voir `villes.js`). L'en-tête et les questions 13 et 14 en parlent ; sans elle (liens d'avant la question), la page parle d'Auxerre.
 - **Sans `id`** (lien partagé ou tronqué), la page n'affiche pas les questions mais un message : le questionnaire s'ouvre avec le lien personnel reçu par e-mail, et contact@chapitrr.fr si on ne le retrouve pas. Sans JavaScript, l'identifiant n'est pas transmis : la fonction refuse l'envoi et affiche sa page d'erreur.
 
 Le lien n'est pas un mot de passe : quelqu'un qui le reçoit peut répondre à la place de l'inscrit. Pour un questionnaire de préférences, c'est un risque acceptable.
