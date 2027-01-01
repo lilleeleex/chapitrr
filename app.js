@@ -162,7 +162,7 @@ const RECEPTION_URL = ["localhost", "127.0.0.1"].includes(window.location.hostna
   : form.action;
 form.action = RECEPTION_URL;
 
-const LANDING_VERSION = "v3"; // permet de comparer plusieurs versions de la landing (v3 : la ville)
+const LANDING_VERSION = "v4"; // permet de comparer plusieurs versions de la landing (v3 : la ville ; v4 : l’offre et la table dès le haut)
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 let candidate = null;
 
@@ -412,7 +412,7 @@ if (!reduceMotion && "IntersectionObserver" in window) {
 const slider = $("heroSlider");
 const slides = [...slider.querySelectorAll(".polaroid")];
 const sliderDots = [...document.querySelectorAll(".slider-dot")];
-let activeSlide = 0;
+let activeSlide = slides.findIndex(slide => slide.dataset.pos === "0"); // la table, comme dans la publicité
 let sliderTimer = null;
 let sliderTicks = 0;
 let userTookOver = false;
