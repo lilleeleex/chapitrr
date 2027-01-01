@@ -13,6 +13,7 @@ Site statique, sans framework ni étape de build :
 | `app.js` | Quiz, slider, ville, envoi des inscriptions à la fonction de réception |
 | `villes.js` | Les villes ouvertes, reconnues dans les liens de la landing et du questionnaire (voir « La ville ») |
 | `analytics.js` | Bandeau de consentement et mesure d'audience PostHog |
+| `partage.png` | L’image affichée quand le lien est partagé (1200 × 630) |
 | `newsletter/` | Questionnaire de préparation envoyé par email aux inscrits (voir plus bas) |
 
 ## Mise en production
@@ -24,7 +25,8 @@ Sur l'hébergement, n'envoie **que ces fichiers et le dossier `newsletter/`** (q
 - **La formule dans le hero** : « 4 personnes + 1 livre + 10 jours = 1 dîner ou verre », en très gros.
 - **Typo détendue** : Fraunces en version « soft » et « wonky » pour les titres, Caveat (manuscrite) pour les notes dans la marge, Figtree pour le texte.
 - **L'essentiel est surligné**, comme dans un livre annoté : surligneur jaune, cercles et flèches dessinés à la main, post-it « Inscriptions ouvertes » avec la ville.
-- **Le parcours** : hero → comment ça marche (4 étapes) → l'idée → quiz → inscription. Le bouton « Participer » est présent dans la barre du haut, le hero, après les étapes et à la fin du quiz.
+- **Le parcours** : hero → comment ça marche (4 étapes) → l'idée → quiz → inscription → « Vous hésitez ? » (cinq questions reprises de `faq.html` : changer un texte aux deux endroits). Le bouton « Participer » est présent dans la barre du haut, le hero, après les étapes, à la fin du quiz et après les questions.
+- **Le premier écran sur téléphone** : titre, formule, bouton, offre (« Première table offerte »), puis la photo de la table, comme dans la publicité. Le bandeau de consentement y est compact pour ne pas recouvrir le bouton.
 - **La FAQ** (page à part `faq.html`, pour ne pas allonger la landing ; liens « FAQ » dans la barre du haut et le pied de page de la landing, bouton « Rejoindre une table » vers `index.html#inscription`) : dix questions pratiques (lecture, prix, choix du livre, livraison, retour du livre dans la box chapitrr. du lieu de rencontre, composition des tables, rencontre amoureuse ou amicale, date et lieu, empêchement, données). Des cartes `<details>` natives : sans JavaScript, accessibles au clavier, plusieurs ouvertes à la fois, ouverture animée là où le navigateur sait animer `::details-content` (sinon ouverture directe). Comme `confidentialite.html`, la page ne charge aucun script : ni PostHog ni bandeau de consentement. Le prix des tables suivantes n'y figure pas tant qu'il est en test.
 - **Des questions pensées pour le test** : chaque question du quiz et du formulaire alimente une couche du matching ou une hypothèse à valider (voir plus bas).
 
@@ -55,7 +57,7 @@ chapitrr. réunit des tables ville par ville. Les villes ouvertes sont dans `vil
 - **Lien avec une ville** (`?ville=paris`, pour une publicité ou un QR code ; se combine avec les `utm_*`) : la question est remplacée par « Inscription pour les tables à Paris. Pas à Paris ? », qui la fait réapparaître. Le post-it, le badge, le titre, le chapeau, le remerciement et le pied de page parlent de Paris. Majuscules et accents sont ignorés (`?ville=Paris` marche aussi).
 - **Sans ville, ou avec une ville qui n'est pas ouverte** (`?ville=lyon`) : la question est posée, obligatoire, et la page parle d'Auxerre et de Paris jusqu'au choix.
 - **Sans JavaScript** : la question est toujours posée.
-- La meta description et les aperçus sur les réseaux sociaux ne changent pas avec le lien : les robots n'exécutent pas le JavaScript. Une page par ville (`/paris/`) ne vaudra la peine que le jour où ces aperçus compteront.
+- La meta description et l’aperçu sur les réseaux sociaux (balises `og:*`, sans `og:url` pour garder `?ville=` et les `utm_*` du lien partagé) ne changent pas avec le lien : les robots n'exécutent pas le JavaScript. Une page par ville (`/paris/`) ne vaudra la peine que le jour où ces aperçus compteront.
 
 La page ne parle ni de places, ni d'année, ni de « 1re édition » : seulement de la ville. L'e-mail « Faisons un peu connaissance » et le questionnaire de préparation reprennent la ville de la candidature.
 
@@ -95,7 +97,7 @@ Tous les champs sont envoyés à plat (pas de JSON imbriqué) et arrivent tels q
 | `quiz_ambiance` | `debat`, `confidences`, `fous-rires`, `decouverte` | Idem |
 | `quiz_affinites` | `humour`, `valeurs`, `passions`, `surprise` | Idem |
 | `quiz_lecture` | `formalite`, `faisable`, `petit-defi`, `vrai-defi` | Idem |
-| `landing` | `v3` | Version de la landing (constante `LANDING_VERSION` dans `app.js`) : `v3` depuis la ville, `v2` avant |
+| `landing` | `v4` | Version de la landing (constante `LANDING_VERSION` dans `app.js`) : `v4` depuis l’offre et la table en haut de page, `v3` depuis la ville, `v2` avant |
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` | texte | Seulement si le lien visité contient ces paramètres, par exemple `?utm_source=instagram` |
 
 Objet de l'email de notification : « Nouvelle inscription : <prénom> ».
@@ -109,7 +111,7 @@ Objet de l'email de notification : « Nouvelle inscription : <prénom> ».
 | `prenom`, `email`, `formule` | ceux de la candidature | |
 | `prix_teste` | `9,90` | Prix testé pour les tables suivantes, depuis l'attribut `data-prix` du bloc `#pricePanel` dans `index.html`. Les envois plus anciens peuvent contenir `49`, `19`, ou `0` (période où l'on demandait seulement si payer sa consommation convenait) |
 | `prix_reponse` | `oui` (Oui, clairement), `peut-etre`, `non` | |
-| `landing` | `v3` | |
+| `landing` | `v4` | |
 
 Objet de l'email de notification : « Prix 9,90 € (tables suivantes) : <prénom> a répondu « … » » (texte de l'attribut `data-offre`).
 
@@ -257,7 +259,7 @@ Toutes les questions sont obligatoires sauf le mot. Si quelqu'un répond deux fo
 
 ## Photos du hero
 
-Le hero est un slider de 3 polaroids qui illustrent les étapes 2 à 4 : le livre qui arrive, la lecture, le dîner. Il défile seul pendant deux tours, puis s'arrête. Il s'arrête aussi dès qu'on clique, et au survol. Il ne défile jamais si l'utilisateur a demandé moins d'animations.
+Le hero est un slider de 3 polaroids qui illustrent les étapes 2 à 4 : le livre qui arrive, la lecture, le dîner. Il s’ouvre sur la table (la photo 3), défile seul pendant deux tours, puis s'arrête. Il s'arrête aussi dès qu'on clique, et au survol. Il ne défile jamais si l'utilisateur a demandé moins d'animations.
 
 1. Le livre arrive : Unsplash `photo-1776278726433-1cd96688ca7d` (un livre jaune vif sorti d'un colis en carton, mur bleu)
 2. Dix jours pour le lire : Pexels `6496136` (une femme noire à lunettes, en pull rouge, sourit en lisant)

@@ -159,10 +159,13 @@ h1 { max-width: 13ch; margin-bottom: clamp(22px, 3vw, 34px); font-size: clamp(42
 .lead { max-width: 34em; margin-bottom: clamp(24px, 3vw, 36px); font-size: clamp(18px, 1.4vw, 20px); color: var(--ink-soft); }
 .lead strong { color: var(--ink); font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
-.cta-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: clamp(24px, 2vw, 28px); }
+.cta-note { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: clamp(24px, 2vw, 28px); }
 .arrow { width: 40px; height: 34px; fill: none; stroke: var(--tomato-deep); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .circled { margin-left: 4px; padding: 0 .2em; }
 .circled .scribble { left: -10%; top: -24%; width: 120%; height: 150%; }
+
+.hero-offer { flex: 1 1 260px; max-width: 24em; font-size: 17px; line-height: 1.45; color: var(--ink-soft); }
+.hero-offer strong { color: var(--ink); }
 
 .hero-visual { position: relative; justify-self: center; width: min(100%, 540px); }
 .polaroid {
@@ -305,17 +308,7 @@ h1 { max-width: 13ch; margin-bottom: clamp(22px, 3vw, 34px); font-size: clamp(42
 }
 .badge .hand { padding: 2px 12px; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 22px; }
 .signup h2 { font-size: clamp(46px, 6vw, 88px); }
-.signup .section-lead { max-width: 34em; margin: 18px 0 clamp(32px, 4vw, 44px); color: var(--ink); }
-.offer {
-  position: relative; margin-bottom: clamp(32px, 4vw, 44px); padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 32px);
-  background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink);
-}
-.offer h3 { margin-bottom: 8px; font-size: clamp(28px, 3vw, 38px); }
-.offer-tag {
-  position: absolute; top: -18px; right: clamp(16px, 4vw, 32px);
-  padding: 4px 16px; border-radius: 999px; background: var(--tomato-deep); color: var(--paper);
-  font-size: 26px; transform: rotate(4deg);
-}
+.signup-offer { max-width: 34em; margin: 16px 0 clamp(26px, 3vw, 36px); }
 .signup-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
 .field { min-width: 0; margin: 0; padding: 0; border: 0; }
 .field label, .field legend { display: block; margin-bottom: 8px; padding: 0; font-weight: 700; font-size: 17px; }
@@ -352,6 +345,10 @@ h1 { max-width: 13ch; margin-bottom: clamp(22px, 3vw, 34px); font-size: clamp(42
 .chip input:checked + span { background: var(--ink); color: var(--paper); }
 .chip input:focus-visible + span { outline: 3px solid var(--tomato-deep); outline-offset: 3px; }
 .wide { grid-column: 1 / -1; }
+.suite { padding: 16px 20px 18px; border: 2px dashed var(--ink); border-radius: var(--radius); }
+.suite-titre { margin-bottom: 6px; font-size: 27px; color: var(--tomato-deep); }
+.suite ol { display: grid; gap: 6px; margin: 0; padding-left: 1.3em; font-size: 16px; line-height: 1.45; }
+.suite li::marker { font-weight: 800; }
 .privacy-note { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
 .privacy-note a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
 .signup-form .btn-big { justify-self: start; margin-top: 6px; box-shadow: 5px 5px 0 var(--tomato-deep); }
@@ -469,6 +466,25 @@ h1 { max-width: 13ch; margin-bottom: clamp(22px, 3vw, 34px); font-size: clamp(42
   .brand { font-size: 26px; }
   .btn-small { padding: 8px 16px; font-size: 15px; }
   .hero-actions .btn { width: 100%; }
+  /* Premier écran : le titre, la formule, le bouton, l'offre, puis la photo. L'explication vient après. */
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-top: 12px; }
+  .hero-copy, .hero-actions { display: contents; }
+  .hero-copy > * { order: 3; }
+  .hero-copy > .kicker, .hero-copy > h1, .hero-copy > .formula { order: 0; }
+  .hero-actions .btn { order: 1; }
+  .hero-offer { order: 1; flex: none; max-width: none; margin-top: 16px; font-size: 16px; }
+  .hero-visual { order: 2; align-self: center; margin: 40px 0 36px; }
+  .kicker { margin-bottom: 8px; font-size: clamp(20px, 5.7vw, 24px); }
+  .squiggle { display: none; }
+  .hero h1 { margin-bottom: 18px; }
+  .formula { margin-bottom: 22px; }
+  .hero-copy > .lead { margin-bottom: 18px; }
+  .cta-note { margin-top: 0; }
+  /* Bandeau de consentement compact : il ne doit pas recouvrir le bouton du premier écran. */
+  .consent { right: 8px; bottom: 8px; width: calc(100% - 16px); padding: 12px 14px 14px; font-size: 14px; line-height: 1.4; }
+  .consent-title { display: none; }
+  .consent-actions { margin-top: 10px; }
+  .consent .btn { min-height: 44px; }
   .sticky-note { left: -18px; bottom: 54px; padding: 12px 14px; }
   .sticky-note .hand { font-size: 22px; }
   .sticky-note strong { font-size: 16px; }
@@ -482,6 +498,14 @@ h1 { max-width: 13ch; margin-bottom: clamp(22px, 3vw, 34px); font-size: clamp(42
   .faq-item:nth-child(n) { transform: none; }
   .faq-icon { width: 34px; height: 34px; }
   .faq-end .btn { width: 100%; }
+}
+
+/* Petits téléphones : la formule tient sur une ligne */
+@media (max-width: 380px) {
+  .formula { gap: 4px; }
+  .f-item b { font-size: 42px; }
+  .f-item > span:not(.f-choice) { font-size: 13px; }
+  .f-op { font-size: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

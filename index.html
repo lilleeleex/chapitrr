@@ -8,6 +8,18 @@
     content="4 personnes, 1 livre, 10 jours, puis 1 dîner ou 1 verre au choix. Une rencontre qui commence par une histoire. Inscriptions ouvertes à Auxerre et à Paris.">
   <meta name="theme-color" content="#f7f1e5">
   <title>chapitrr. — Une histoire avant la rencontre</title>
+  <!-- Aperçu quand le lien est partagé. Pas d'og:url : elle ferait oublier ?ville= et les utm_* du lien partagé. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="chapitrr.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Et si une rencontre commençait par une histoire ?">
+  <meta property="og:description"
+    content="4 personnes, 1 livre, 10 jours, puis un dîner ou un verre. Première table offerte : prêt du livre et livraison. Votre consommation reste à votre charge.">
+  <meta property="og:image" content="https://www.chapitrr.fr/partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="4 personnes + 1 livre + 10 jours = 1 dîner ou verre">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -34,7 +46,7 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="kicker hand">
-          Une nouvelle façon de se rencontrer
+          <span>Une nouvelle façon de se rencontrer<span data-ville-titre></span></span>
           <svg class="squiggle" viewBox="0 0 56 44" aria-hidden="true">
             <path d="M3 9c15-7 31-3 39 9 4 7 5 14 3 21" />
             <path d="M36 31l9 9 7-11" />
@@ -65,41 +77,44 @@
 
         <div class="hero-actions">
           <a class="btn" href="#inscription"><span>Rejoindre une table</span> <span aria-hidden="true">→</span></a>
-          <p class="cta-note hand">
-            <svg class="arrow" viewBox="0 0 48 40" aria-hidden="true">
-              <path d="M44 6c-4 16-18 26-38 24" />
-              <path d="M14 22l-8 8 10 4" />
-            </svg>
-            Promis, c’est court&nbsp;:
-            <span class="circled" data-draw>100&nbsp;pages max<svg class="scribble" viewBox="0 0 200 60"
-                preserveAspectRatio="none" aria-hidden="true">
-                <path pathLength="1"
-                  d="M108 6C58 2 8 12 6 32c-2 18 46 25 98 23 52-2 92-10 90-28C192 10 150 2 96 6 70 8 50 14 40 18" />
-              </svg></span>
-          </p>
+          <p class="hero-offer"><strong>Première table offerte</strong>&nbsp;: prêt du livre et livraison. Votre
+            consommation reste à votre charge.</p>
         </div>
+
+        <p class="cta-note hand">
+          <svg class="arrow" viewBox="0 0 48 40" aria-hidden="true">
+            <path d="M44 6c-4 16-18 26-38 24" />
+            <path d="M14 22l-8 8 10 4" />
+          </svg>
+          Promis, c’est court&nbsp;:
+          <span class="circled" data-draw>100&nbsp;pages max<svg class="scribble" viewBox="0 0 200 60"
+              preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1"
+                d="M108 6C58 2 8 12 6 32c-2 18 46 25 98 23 52-2 92-10 90-28C192 10 150 2 96 6 70 8 50 14 40 18" />
+            </svg></span>
+        </p>
       </div>
 
       <div class="hero-visual">
         <div class="stack-wrap">
           <div class="polaroid-stack" id="heroSlider" role="group" aria-roledescription="carrousel"
             aria-label="Le parcours en photos">
-            <figure class="polaroid" data-pos="0">
+            <figure class="polaroid" data-pos="1" aria-hidden="true">
               <img
                 src="https://images.unsplash.com/photo-1776278726433-1cd96688ca7d?auto=format&fit=crop&w=1200&h=800&q=80"
                 alt="Deux mains sortent d’un colis en carton un livre à la couverture jaune vif, devant un mur bleu"
                 width="1200" height="800">
               <figcaption class="hand">le livre arrive</figcaption>
             </figure>
-            <figure class="polaroid" data-pos="1" aria-hidden="true">
+            <figure class="polaroid" data-pos="2" aria-hidden="true">
               <img
                 src="https://images.pexels.com/photos/6496136/pexels-photo-6496136.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=800"
                 alt="Une jeune femme à lunettes, en pull rouge, sourit en lisant un livre près d’une fenêtre"
                 width="1200" height="800">
               <figcaption class="hand">dix jours pour le lire</figcaption>
             </figure>
-            <figure class="polaroid" data-pos="2" aria-hidden="true">
-              <img
+            <figure class="polaroid" data-pos="0">
+              <img fetchpriority="high"
                 src="https://images.pexels.com/photos/6954047/pexels-photo-6954047.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=800"
                 alt="Deux femmes et deux hommes trinquent de part et d’autre d’une table de dîner éclairée à la bougie"
                 width="1200" height="800">
@@ -109,10 +124,10 @@
           <p class="sticky-note"><span class="hand">Inscriptions ouvertes</span> <strong data-ville-nom>Auxerre · Paris</strong></p>
         </div>
         <div class="slider-nav" role="group" aria-label="Choisir une photo">
-          <button class="slider-dot" type="button" aria-pressed="true" aria-label="Photo 1 : le livre arrive">1</button>
+          <button class="slider-dot" type="button" aria-pressed="false" aria-label="Photo 1 : le livre arrive">1</button>
           <button class="slider-dot" type="button" aria-pressed="false"
             aria-label="Photo 2 : dix jours pour le lire">2</button>
-          <button class="slider-dot" type="button" aria-pressed="false"
+          <button class="slider-dot" type="button" aria-pressed="true"
             aria-label="Photo 3 : on passe à table">3</button>
         </div>
       </div>
@@ -292,15 +307,8 @@
       <div class="signup-inner">
         <p class="badge"><span class="hand">Inscriptions ouvertes</span> <span data-ville-nom>Auxerre · Paris</span></p>
         <h2 id="signup-title">Rejoignez <em>chapitrr.</em><span data-ville-titre></span></h2>
-        <p class="section-lead">Les inscriptions sont ouvertes <span data-ville-a>à Auxerre et à Paris</span>&nbsp;: on
-          s’occupe de réunir les bonnes personnes autour de la table&nbsp;!</p>
-
-        <div class="offer">
-          <p class="offer-tag hand">Offert&nbsp;!</p>
-          <h3>Votre première table offerte</h3>
-          <p>Pour votre première table, le prêt du livre et sa livraison sont offerts par chapitrr. Seule votre
-            consommation au restaurant ou au bar reste à votre charge.</p>
-        </div>
+        <p class="signup-offer"><strong>Première table offerte</strong>&nbsp;: prêt du livre et livraison. Seule votre
+          consommation au restaurant ou au bar reste à votre charge.</p>
 
         <form class="signup-form" id="signupForm" action="https://vjczlgyyrzjgarfrjknd.supabase.co/functions/v1/recevoir-formulaire" method="POST">
           <input type="hidden" name="type" value="candidature">
@@ -317,14 +325,6 @@
           <p class="field-help wide ville-choisie" id="villeChoisie" hidden>Inscription pour les tables <span
               data-ville-a></span>. <button class="ville-changer" type="button" id="villeChanger">Pas à <span
                 data-ville-nom></span>&nbsp;?</button></p>
-          <div class="field">
-            <label for="prenom">Prénom</label>
-            <input id="prenom" name="prenom" type="text" autocomplete="given-name" placeholder="Camille" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@email.com" required>
-          </div>
           <fieldset class="field wide">
             <legend>Quelle formule vous tente&nbsp;?</legend>
             <p class="field-help">Un dîner pour prendre le temps, un verre pour une rencontre plus légère.</p>
@@ -356,6 +356,14 @@
               <label class="chip"><input type="radio" name="genre" value="autre"><span>Autre</span></label>
             </div>
           </fieldset>
+          <div class="field">
+            <label for="prenom">Prénom</label>
+            <input id="prenom" name="prenom" type="text" autocomplete="given-name" placeholder="Camille" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@email.com" required>
+          </div>
           <div class="hp" aria-hidden="true">
             <label for="gotcha">Ne pas remplir ce champ</label>
             <input id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
@@ -363,6 +371,14 @@
           <p class="form-error wide" id="signupError" role="alert" hidden></p>
           <button class="btn btn-big wide" type="submit"><span class="btn-label">Je participe</span> <span
               aria-hidden="true">→</span></button>
+          <div class="suite wide">
+            <p class="suite-titre hand">Et après&nbsp;?</p>
+            <ol>
+              <li>Vous recevez un email avec un petit questionnaire, pour faire connaissance.</li>
+              <li>Nous composons votre table, puis le livre arrive chez vous.</li>
+              <li>La date se choisit selon les disponibilités de chacun, dans un restaurant ou un bar de votre ville.</li>
+            </ol>
+          </div>
           <p class="privacy-note wide">Vos réponses servent uniquement à composer les tables, à organiser les rencontres
             et à vous recontacter à leur sujet. Elles ne sont ni vendues ni partagées. Vous pouvez demander leur
             suppression à tout moment. <a href="confidentialite.html">Politique de confidentialité</a></p>
@@ -391,6 +407,49 @@
           <p>Votre inscription<span data-ville-titre></span> est bien enregistrée. Nous reviendrons vers vous par email
             pour la suite.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Les réponses viennent de faq.html : si un texte change, le changer aux deux endroits. -->
+    <section class="section doutes" aria-labelledby="doutes-title">
+      <div class="section-head">
+        <h2 id="doutes-title">Vous hésitez&nbsp;?</h2>
+        <p class="note hand">Les réponses, sans détour.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary><h3>Faut-il être un grand lecteur&nbsp;?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>Non. Le livre fait <mark>100&nbsp;pages maximum</mark> et vous avez 10&nbsp;jours pour le lire&nbsp;: une dizaine de pages par jour. En chemin, l’app ponctue la lecture de quelques questions pour vous accompagner.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><h3>C’est un site de rencontre&nbsp;?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>Pas seulement. On vient pour l’amour, pour de nouveaux amis, pour les deux, ou juste pour une belle soirée autour d’un livre. Vous nous le dites à l’inscription, et nous en tenons compte pour composer la table.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Combien ça coûte&nbsp;?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>Votre première table est offerte&nbsp;: le prêt du livre et sa livraison sont pris en charge par chapitrr. <mark>Seule votre consommation</mark> au restaurant ou au bar reste à votre charge.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Où et quand a lieu la rencontre&nbsp;?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>La date est choisie dans l’app, à partir des disponibilités de chacun. Le lieu, un restaurant ou un bar de votre ville, vous est révélé ensuite.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><h3>Et si j’ai un empêchement&nbsp;?</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>Vous pouvez libérer votre place depuis l’app. Prévenez le plus tôt possible&nbsp;: <mark>trois personnes comptent sur vous</mark>.</p>
+          </div>
+        </details>
+      </div>
+      <div class="section-cta">
+        <a class="btn" href="#inscription"><span>Rejoindre une table</span> <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
